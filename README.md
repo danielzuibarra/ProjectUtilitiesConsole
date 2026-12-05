@@ -52,7 +52,7 @@ When the application starts, use the arrow keys to select an option from the men
 2. Type or paste one ID per line.
 3. When you are done entering data, press `Enter` twice to submit the batch and start processing.
 
-You can process multiple IDs in one operation. The decryption option displays a table of results. The encryption option does not yet display the calculated results in its table; completing this output remains a pending task. To exit the application, close the console window or interrupt the process with `Ctrl+C`.
+You can process multiple IDs in one operation. Both options display their results in a table. To exit the application, close the console window or interrupt the process with `Ctrl+C`.
 
 > **Important:** the `Security` service is still a dummy. `Encryp` returns the fixed text `valorEncriptado`, and `DecrypID` returns the fixed integer `12345`; therefore, these results do not represent actual encryption or decryption.
 
@@ -60,6 +60,31 @@ You can process multiple IDs in one operation. The decryption option displays a 
 
 The generate and read JWT options are marked **Unavailable** and are still in development. Token generation uses sample data and a hardcoded secret key. JWT reading is unfinished; it does not validate tokens or extract claims.
 
+## Demos
+
+### 1. Main menu
+
+<img src="https://github.com/danielzuibarra/ProjectUtilitiesConsole/blob/master/DEMO/01-main-menu.jpg" alt="01-main-menu" width="480">
+
+The console menu provides options to encrypt or decrypt IDs and access the JWT utilities. JWT options are marked as unavailable or under development.
+
+### 2. Decrypting IDs
+
+<img src="https://github.com/danielzuibarra/ProjectUtilitiesConsole/blob/master/DEMO/02-decrypt.jpg" alt="02-decrypt" width="480">
+
+The application accepts multiple IDs in one batch and displays each input alongside its decryption result. The current security service is a dummy and returns a fixed value, so these results are for demonstration only.
+
+### 3. Encrypting IDs
+
+<img src="https://github.com/danielzuibarra/ProjectUtilitiesConsole/blob/master/DEMO/03-encrypt.jpg" alt="03-encrypt" width="480">
+
+The application accepts multiple IDs in one batch and displays each ID alongside its encryption result. The current security service returns the same placeholder value for every ID; no actual encryption is performed.
+
+### 4. JWT generation
+
+<img src="https://github.com/danielzuibarra/ProjectUtilitiesConsole/blob/master/DEMO/04-jwt-generator.jpg" alt="04-jwt-generator" width="480">
+
+The application generates and displays a sample JWT with demonstration claims. The signing key is hardcoded, so this feature is for demonstration only and must not be used in production.
 ## Project structure
 
 ```text
