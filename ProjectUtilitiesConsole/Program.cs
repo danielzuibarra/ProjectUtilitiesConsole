@@ -27,13 +27,20 @@ class Program
                         idsToEncrypt.Add(lectura);
                     }
 
-                    var ids = EncryptIds(idsToEncrypt);
+                    var idsEncrypted = EncryptIds(idsToEncrypt);
 
-                    var table = new Table() { Border = TableBorder.Double, Title = new TableTitle("Resultados") };
-                    table.AddColumn(new TableColumn("Id").Centered());
-                    table.AddColumn(new TableColumn("Encriptado").Centered());
+                    var tableEncrypted = new Table() { Border = TableBorder.Double, Title = new TableTitle("Resultados") };
+                    tableEncrypted.AddColumn(new TableColumn("Id").Centered());
+                    tableEncrypted.AddColumn(new TableColumn("Encriptado").Centered());
 
-                    AnsiConsole.Write(table);
+                    foreach (var id in idsEncrypted)
+                    {
+                        var keyValidation = id.Key == "" ? $"[bold red]{id.Key.ToString()}[/]" : $"[bold green]{id.Key.ToString()}[/]";
+                        var valueValidation = id.Key == "" ? $"[bold red]{id.Value.ToString()}[/]" : $"[bold green]{id.Value.ToString()}[/]";
+                        tableEncrypted.AddRow(valueValidation, keyValidation);
+                    }
+
+                    AnsiConsole.Write(tableEncrypted);
                 }
                 break;
 
@@ -68,14 +75,15 @@ class Program
 
                 }
                 break;
-            case "Generar JWTToken [red]Unavailable[/]":
-                AnsiConsole.Write(new Markup("[bold red]Unavailable - In development[/]\n"));
+            case "Generar JWTToken [yellow]In development[/]":
+                AnsiConsole.Write(new Markup("[bold yellow]In development[/]\n"));
                 AnsiConsole.Markup("[bold yellow]El siguiente es un JWTToken generado con la siguiente informacion[/]\n");
                 var jwtToken = GenerateToken();
                 AnsiConsole.Write(jwtToken);
+                // here be called the method to read the JWTToken and get the information from it, but this is in development
                 AnsiConsole.Markup("\n[bold yellow]userid: xxxxxx[/]\n");
                 AnsiConsole.Markup("[bold yellow]Name: uxxxxxx[/]\n");
-                AnsiConsole.Markup("[bold yellow]Expriacion: uxxxxxx[/]\n");
+                AnsiConsole.Markup("[bold yellow]Expiracion: uxxxxxx[/]\n");
                 AnsiConsole.Markup("[bold green]JWTToken Generado: [/]\n");
                 break;
             case "Leer JWTToken [red]Unavailable[/]":
@@ -125,7 +133,7 @@ class Program
         .AddChoices(new[] {
             "Desencriptar",
             "Encriptar",
-            "Generar JWTToken [red]Unavailable[/]",
+            "Generar JWTToken [yellow]In development[/]",
             "Leer JWTToken [red]Unavailable[/]"
         }));
 
